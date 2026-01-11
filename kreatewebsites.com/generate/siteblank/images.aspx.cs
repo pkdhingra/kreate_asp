@@ -46,18 +46,53 @@ public partial class Photos : BasePage
 
 
         GetVariables();
-   
-       GetData(local_path + subfolder);
-        articlefile = local_path + subfolder + @"\" + Global.picpage;
+        name = Request.QueryString["name"];
+        labeltext.Text = null;
+       
+        //articlefile = local_path + subfolder + @"\" + Global.picpage;
+
+        articlefile = Request.QueryString["url"];
+        GetData(local_path + subfolder, articlefile);
+
+        /* Jan 2, 2017 - check and fix this.  articleslist should work similar to articlelist.  in site 2 , images.aspx RepDetails2 is added.  remove if not needed. */
+        /*
+        DataTable dt2 = KreateWebsites.Articles.GetListData(articlefile, 3); 
+        if (dt2.Rows.Count > 0)
+        {
+
+           
+
+            RepDetails2.DataSource = dt2;
+            RepDetails2.DataBind();
+
+
+
+        }
+      Jan 2, 2017 */
+
+
+        GetCommentsData(local_path + subfolder, name + @".articleslist");  //get comentslist  gallery.articleslist  gallery.commentslist
+        string link = null;
+ 
+        KreateWebsites.Page.PageLink(articlefile, ref link);
+        if (link != null)
+        {
+
+           labeltext.Text = labeltext.Text + link;
+        }
+
         MetaData();
 
         title.Text = Page.Title;
 
-      //  GetArticleLinks(output_path + subfolder);
+        /* 2023 */
+        try
+        {
+            metadesc.Text = Page.MetaDescription;
+        }
+        catch { }
 
-        //   GetData2(Mainfolder, subfolder);
-    
-       
+
     }
 
     protected void MetaData()
@@ -67,12 +102,14 @@ public partial class Photos : BasePage
         pageTitle = "Photo list and gallery of " + subfolder;
          
 
-            KreateWebsites.Page.PageMetaData(articlefile, name, ref pageTitle, ref pageKeywords, ref pageDescription);
-            Page.Title = pageTitle;
+         KreateWebsites.Page.PageMetaData(articlefile, name, ref pageTitle, ref pageKeywords, ref pageDescription);
+         Page.Title = pageTitle;
 
+         /* 2023 */
+         Page.MetaDescription = pageDescription;
+         Page.MetaKeywords = pageKeywords;
 
-
-            if (pageDescription != null)
+        if (pageDescription != null)
             {
 
                 HtmlMeta tag = new HtmlMeta();
@@ -189,19 +226,24 @@ public partial class Photos : BasePage
 
   
 
-    private void GetData(string inputdir)
+    private void GetData(string inputdir, string articlefile)
     {
+     
 
         string comments = null;
+        string commentfile = articlefile+ @".comments";
 
-        // DataTable dt = GetTable(inputdir);
-        DataTable dt = KreateWebsites.Photos.GetData(inputdir);
+    
+        DataTable dt = KreateWebsites.Images.GetData(articlefile, inputdir,name);
 
+        GetColumnCount(ref count, inputdir, name);
+   
         if (dt.Rows.Count > 0)
         {
 
-            //     Response.Write("Count is " + dt.Rows.Count.ToString());
 
+            RepDetails.RepeatColumns = count;
+            RepDetails.RepeatDirection = RepeatDirection.Horizontal;
             RepDetails.DataSource = dt;
             RepDetails.DataBind();
 
@@ -210,14 +252,22 @@ public partial class Photos : BasePage
         }
 
 
+     /*   GetArticleData(articlefile + @".articlelist"); Jan 2, 2017*
+     GetArticleData(articlefile + @".articleslist", 3);  /* Jan 2 , 2017 */
+   /*    PrintComments(articlefile, ref comments) ;  */
 
 
 
-        KreateWebsites.Photos.GetPictureComments(inputdir, ref comments);
-        labeltext.Text = labeltext.Text + comments;
+     labeltext.Text =  comments;
 
 
+        string link = null;
+        KreateWebsites.Page.PageLink(articlefile, ref link);
+        if (link != null)
+        {
 
+         labeltext.Text = labeltext.Text + link;
+        }
 
         //   GetPhotoLinks(inputdir); This add jpg url
         setslide(subfolder);
@@ -243,9 +293,115 @@ public partial class Photos : BasePage
 
 
 
-  
+    private void PrintComments(string articlefile, ref string  comments)
+    {
+   
+  //      KreateWebsites.Photos.GetImageComments(articlefile, ref comments);
+
+    }
+
+    private void GetArticleData(string filename)
+    {
 
 
 
 
+        // DataTable dt = GetTable(inputdir);
+        DataTable dt = KreateWebsites.Articles.GetListData(filename);
+
+        if (dt.Rows.Count > 0)
+        {
+
+            //     Response.Write("Count is " + dt.Rows.Count.ToString());
+
+            RepComments.DataSource = dt;
+            RepComments.DataBind();
+
+
+
+        }
+
+
+
+
+
+    }
+
+
+    /* Jan 2 , 2017*/
+    private void GetArticleData(string filename, int level)
+    {
+
+
+
+
+        // DataTable dt = GetTable(inputdir);
+        DataTable dt = KreateWebsites.Articles.GetListData(filename, level);
+
+        if (dt.Rows.Count > 0)
+        {
+
+            //     Response.Write("Count is " + dt.Rows.Count.ToString());
+
+            RepComments.DataSource = dt;
+            RepComments.DataBind();
+
+
+
+        }
+
+
+
+
+
+    }
+    private void GetColumnCount(ref int count, string inputdir, string name)
+    {
+        count = Global.Gallery.gallerycount;
+
+        if (File.Exists(inputdir + @"\images.count"))
+        {
+            string countstr = System.IO.File.ReadAllText(inputdir + @"\images.count");
+            count = Convert.ToInt32(countstr);
+
+        }
+
+        if (File.Exists(inputdir + @"\" + name + @".count"))
+        {
+            string countstr = System.IO.File.ReadAllText(inputdir + @"\" + name + @".count");
+            count = Convert.ToInt32(countstr);
+
+        }
+        //  direction = RepeatDirection.Horizontal;
+
+    }
+
+    private void GetCommentsData(string inputdir, string image_article_file)
+    {
+
+
+
+
+       
+       // DataTable dt = KreateWebsites.Articles.GetListData(inputdir, "gallery.articleslist");
+        DataTable dt = KreateWebsites.Articles.GetListData(inputdir, image_article_file);
+
+  //      Response.Write("comment data = " + dt.Rows.Count.ToString());
+        if (dt.Rows.Count > 0)
+        {
+
+            //     Response.Write("Count is " + dt.Rows.Count.ToString());
+
+            RepComments.DataSource = dt;
+            RepComments.DataBind();
+
+
+
+        }
+
+
+
+
+
+    }
 }

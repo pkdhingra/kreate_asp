@@ -15,17 +15,8 @@
     
 </HeaderTemplate>
 
-<ItemTemplate>
-
-
-												
-		<li>								
-		<asp:hyperlink ID="title"  runat="server" Text='<%# Eval("name") %>' NavigateUrl='<%#  Eval("url") %>' >
-            
-            </asp:hyperlink>
-            </li>	
-
-
+<ItemTemplate>										
+		<li><asp:hyperlink ID="title"  runat="server" Text='<%# Eval("name") %>' NavigateUrl='<%#  Eval("url") %>' ></asp:hyperlink></li>	
 </ItemTemplate>
 
 

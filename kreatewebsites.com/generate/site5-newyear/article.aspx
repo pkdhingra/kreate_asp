@@ -79,8 +79,8 @@
 										
 										<h3>Articles</h3>
 										<p>
-                                            <!-- <uc1:ad300 ID="ad300" runat="server"></uc1:ad300> -->
-											<!-- <uc1:articlessub ID="Articlessub1" runat="server"></uc1:articlessub> -->
+                                            <%-- <uc1:ad300 ID="ad300" runat="server"></uc1:ad300> --%>
+											<%-- <uc1:articlessub ID="Articlessub1" runat="server"></uc1:articlessub> --%>
 											<uc1:articlessubdirectorybutton ID="articlessubdirectorybutton" runat="server"></uc1:articlessubdirectorybutton>
 											
 										</p>

@@ -1,4 +1,4 @@
-<%@ Page Language="C#" MasterPageFile="MasterPage.master" AutoEventWireup="true" CodeFile="~/images.aspx.cs" Inherits="Photos" 
+<%@ Page Language="C#" MasterPageFile="MasterPage-6-1-empty.master" AutoEventWireup="true" CodeFile="images.aspx.cs" Inherits="Photos" 
 Title="Photos - Sale on Thanks Giving and Black Friday"  CodeFileBaseClass="BasePage"  %>
 
 <%@ Register Src="articles-list.ascx" TagName="articles" TagPrefix="uc1" %>
@@ -14,17 +14,11 @@ Title="Photos - Sale on Thanks Giving and Black Friday"  CodeFileBaseClass="Base
 
     
    
-<div id="main">
-			<div class="5grid-layout">
-				<div class="row main-row">
-					<div class="8u">
-						
-						<section class="left-content">
 
 															
 																<h3><asp:label runat="server" ID="title"></asp:label></h3>
 														
-																
+									<span> <asp:Label ID="metadesc" runat="server" ></asp:Label></span>								
 													
 													
 
@@ -109,47 +103,7 @@ Title="Photos - Sale on Thanks Giving and Black Friday"  CodeFileBaseClass="Base
             </asp:Datalist>    
                             <br />
                             
-                             <uc1:facebookactivity ID="facebookactivity" runat="server"></uc1:facebookactivity>	
-								
-                                <uc1:facebookcomments ID="facebookcomments" runat="server"></uc1:facebookcomments>			
-<!--
-                            <uc1:facebookembeddedposts ID="facebookembeddedposts" runat="server"></uc1:facebookembeddedposts>		
-                              <uc1:facebook_recommended_feed ID="facebook_recommended_feed" runat="server"></uc1:facebook_recommended_feed>		
-                            -->
-		</section>
-					
-					</div>
-					<div class="4u">
 
-						<section>
-							<h2>Advertisement</h2>
-							<ul class="small-image-list">
-								
-                                 <uc1:ad300 ID="ad300" runat="server"></uc1:ad300>	
-							</ul>
-						</section>
-					
-						<section>
-							<h2>Topics</h2>
-							<div class="5grid">
-								<div class="row">
-									<div class="6u">
-										<ul class="link-list">
-											 <uc1:articles ID="articles" runat="server"></uc1:articles>	
-										</ul>
-									</div>
-									<div class="6u">
-										<ul class="link-list">
-											 <uc1:articleshome ID="articleshome" runat="server"></uc1:articleshome>	
-										</ul>
-									</div>
-								</div>
-							</div>
-						</section>
-
-					</div>
-				</div>
-			</div>
-		</div>										
+							
 
 </asp:Content>

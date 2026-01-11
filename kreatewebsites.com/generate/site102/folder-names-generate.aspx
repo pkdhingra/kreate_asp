@@ -29,8 +29,7 @@
                     <div class="p-4">
                         <i class="fa fa-3x fa-globe text-primary mb-4"></i>
 					
-                            <asp:hyperlink ID="Hyperlink1"  runat="server" Text='<%# Eval("name") %>' NavigateUrl='<%#  Eval("url") %>' >
-                                   </asp:hyperlink>
+                            <asp:hyperlink ID="Hyperlink1"  runat="server" Text='<%# Eval("name") %>' NavigateUrl='<%#  Eval("url") %>' </asp:hyperlink>
 					  
                     </div>
                 </div>
